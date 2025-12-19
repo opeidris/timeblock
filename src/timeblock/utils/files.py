@@ -6,8 +6,8 @@ from textwrap import dedent
 
 def createNote(period, current_date, note_location):
     human_readable = current_date["time"].strftime("%A, %B %d, %Y")
-    weekly_note = f"{current_date["time"].year}-W{current_date["current_week"]}"
-    quarterly_note = f"{current_date["time"].year}-Q{current_date["quarter"]}"
+    weekly_note = f"{current_date['time'].year}-W{current_date['current_week']}"
+    quarterly_note = f"{current_date['time'].year}-Q{current_date['quarter']}"
 
     if period == "daily":
         template = dedent(f"""
@@ -30,7 +30,7 @@ def createNote(period, current_date, note_location):
     elif period == "weekly":
         template = dedent(f"""
 
-        # Week {current_date["current_week"]} {current_date["time"].year}
+        # Week {current_date['current_week']} {current_date['time'].year}
         *Weekly Note:* [[{quarterly_note}]]
 
         ## Quarterly Goals
@@ -49,7 +49,7 @@ def createNote(period, current_date, note_location):
     else:
         template = dedent(f"""
 
-        # Q{current_date["quarter"]} {current_date["time"].year}
+        # Q{current_date['quarter']} {current_date['time'].year}
 
         ## Quarterly Goals
         
@@ -72,7 +72,7 @@ def checkNote(period, note_name, current_date):
     if not note_location.exists():
         createNote(period, current_date, str(note_location))
 
-    url=f"obsidian://open?vault={urllib.parse.quote(config["vault_name"])}&file={urllib.parse.quote(vault_location)}.md"
+    url=f"obsidian://open?vault={urllib.parse.quote(config['vault_name'])}&file={urllib.parse.quote(vault_location)}.md"
     webbrowser.open(url)
         
 

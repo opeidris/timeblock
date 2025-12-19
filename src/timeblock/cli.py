@@ -41,7 +41,7 @@ def open(ctx):
 def daily(ctx):
     """Creates or Opens today's daily note"""
     current_date = ctx.obj['current_date']
-    checkNote("daily", str(current_date["time"]), current_date)
+    checkNote("daily", str(current_date['time']), current_date)
     
 
 @open.command()
@@ -50,7 +50,7 @@ def weekly(ctx):
     """Creates or Opens the current weekly note"""
     
     current_date = ctx.obj['current_date']
-    checkNote("weekly", f"{current_date["time"].year}-W{current_date["current_week"]}", current_date)
+    checkNote("weekly", f"{current_date['time'].year}-W{current_date['current_week']}", current_date)
     
     
 
@@ -59,7 +59,7 @@ def weekly(ctx):
 def quarterly(ctx):
     """Creates or opens the current quarterly note"""
     current_date = ctx.obj['current_date']
-    checkNote("quarterly", f"{current_date["time"].year}-Q{current_date["quarter"]}", current_date)
+    checkNote("quarterly", f"{current_date['time'].year}-Q{current_date['quarter']}", current_date)
     
 
 
