@@ -61,13 +61,13 @@ def createNote(period, current_date, note_location):
         - 
 
         """).strip()
-    with open(f"{note_location}.md", "w", encoding="utf-8") as file:
+    with open(f"{note_location}", "w", encoding="utf-8") as file:
         file.write(template)
 
 
 def checkNote(period, note_name, current_date):
     config = load_config()
-    note_location = Path(config["vault"]) / config["vault_location"] / period / note_name
+    note_location = Path(config["vault"]) / config["vault_location"] / period / f"{note_name}.md"
     vault_location = str(Path(config["vault_location"]) / period / note_name)
     if not note_location.exists():
         createNote(period, current_date, str(note_location))
